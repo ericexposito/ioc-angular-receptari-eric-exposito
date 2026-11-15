@@ -8,8 +8,41 @@
 
   <app-recepta-filters (filtresAplicats)="onFiltresAplicats($event)" />
 
+  <form class="nova" #novaForm="ngForm" (ngSubmit)="crearRecepta(novaForm)">
+    <h2>Nova recepta</h2>
+    <div class="camp">
+      <label for="titol-nou">Títol</label>
+      <input id="titol-nou" name="titol" type="text" [(ngModel)]="titolNou" (ngModelChange)="refrescar()" required>
+    </div>
+    <div class="camp">
+      <label for="descripcio-nova">Descripció</label>
+      <input id="descripcio-nova" name="descripcio" type="text" [(ngModel)]="descripcioNova" (ngModelChange)="refrescar()" required>
+    </div>
+    <div class="camp">
+      <label for="categoria-nova">Categoria</label>
+      <select id="categoria-nova" name="categoria" [(ngModel)]="categoriaNova">
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+    <div class="camp">
+      <label for="temps-nou">Temps (min)</label>
+      <input id="temps-nou" name="temps" type="number" min="1" [(ngModel)]="tempsNou" (ngModelChange)="refrescar()" required>
+    </div>
+    <button type="submit" [disabled]="novaForm.invalid">Afegir recepta</button>
+  </form>
+
   <div class="cos">
     <main id="contingut-principal" class="principal" tabindex="-1">
+      @if (carregant) {
+        <p class="carregant" role="status">Carregant receptes...</p>
+      } @else if (error) {
+        <div class="banner" role="alert">
+          <p>{{ error }}</p>
+          <button type="button" (click)="reintentar()">Reintentar</button>
+        </div>
+      } @else {
       <p class="comptador" role="status">
         @if (receptesFiltrades.length === 1) {
           1 recepta trobada
@@ -27,6 +60,7 @@
         <p class="sense-resultats" role="status">
           No s'ha trobat cap recepta amb aquests filtres. Prova de canviar la cerca o prem "Restableix".
         </p>
+      }
       }
     </main>
 

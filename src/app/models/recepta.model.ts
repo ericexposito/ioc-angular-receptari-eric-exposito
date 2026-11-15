@@ -1,5 +1,7 @@
 export type CategoriaRecepta = 'Entrants' | 'Primers' | 'Segons' | 'Postres';
 
+export type EstatRecepta = 'Publicada' | 'Esborrany';
+
 export const CATEGORIES_RECEPTA: CategoriaRecepta[] = [
   'Entrants',
   'Primers',
@@ -15,5 +17,6 @@ export interface Recepta {
   dataCreacio: string;
   tempsPreparacio: number;
   destacada?: boolean;
+  estat: EstatRecepta;
   ingredients: string[];
 }

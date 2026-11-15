@@ -6,7 +6,7 @@ Eric Expósito Torres
 
 ## Descripció
 
-Aplicació Angular per consultar, filtrar i veure el detall de receptes de cuina. A la branca `ra2-components` (EAC2) s'ha ampliat el projecte base amb components standalone, comunicació amb `@Input` i `@Output`, un formulari de filtres amb validacions, estats d'interfície i una interfície accessible i responsive.
+Aplicació Angular per consultar receptes de cuina des d'una API local, filtrar-les i afegir-ne de noves. La branca d'aquest lliurament és `ra3-serveis` (EAC3).
 
 ## Versions utilitzades
 
@@ -19,45 +19,42 @@ Aplicació Angular per consultar, filtrar i veure el detall de receptes de cuina
 
 ## Com instal·lar i executar el projecte
 
-Instal·lar les dependències i executar el projecte en mode desenvolupament:
-
 ```
 npm install
+npm run api
 ng serve
 ```
 
-L'aplicació queda disponible a http://localhost:4200
+Cal tenir els dos processos en marxa. L'API queda a http://localhost:3000 i l'aplicació a http://localhost:4200.
+
+El script `api` executa `json-server --watch db.json --port 3000`. Les receptes es llegeixen de `db.json`, a l'URL http://localhost:3000/receptes.
 
 Altres comandes:
 
 ```
-ng test --watch=false
-ng build
+npm test
+npm run build
 ```
+
+`npm test` executa `ng test`. En aquest projecte es pot llançar una sola vegada amb `npx ng test --watch=false`.
 
 ## Branca de treball
 
-`ra2-components` (EAC2). Parteix de l'estat final de `ra1-setup` (EAC1).
+`ra3-serveis`. Parteix de `ra2-components`.
 
-## Components creats
+Repositori: https://github.com/ericexposito/ioc-angular-receptari-eric-exposito
 
-- `ReceptaListComponent` (`src/app/components/recepta-list`): mostra el llistat de receptes amb `@for` i `track`.
-- `ReceptaCardComponent` (`src/app/components/recepta-card`): targeta amb el resum d'una recepta i botó per seleccionar-la.
-- `CategoriaBadgeComponent` (`src/app/components/categoria-badge`): etiqueta amb la categoria de la recepta.
-- `ReceptaFiltersComponent` (`src/app/components/recepta-filters`): formulari de filtres per text i categoria, amb validacions i botó de restabliment.
+## API i serveis
 
-El component arrel `App` (`src/app/app.component.ts`) guarda les dades, aplica els filtres i mostra el comptador, l'estat sense resultats i el panell de detall.
+- `src/app/api-url.ts`: URL base `http://localhost:3000`.
+- `src/app/services/receptes-api.service.ts`: `ReceptesApiService`. Fa el GET i el POST, adapta la resposta, guarda l'estat de càrrega i d'error, i el `switchMap` és a l'observable `estat$` (mètodes `carregar()` i `reintentar()`).
+- `src/app/adapters/recepta.adapter.ts`: passa la resposta de l'API al model intern.
 
-## Model i dades
+Més detall a `docs/serveis.md` i `docs/models.md`.
 
-- `src/app/models/recepta.model.ts`: interfície `Recepta`, tipus `CategoriaRecepta` i llista de categories.
-- `src/app/models/filtres-recepta.model.ts`: interfície `FiltresRecepta`.
-- `src/app/models/receptes.mock.ts`: 12 receptes de prova.
+## Formularis
 
-## Estat de l'EAC2
+- `src/app/components/recepta-filters`: formulari reactiu de cerca, amb `minLength(3)`, validador asíncron, debounce de 400 ms i historial a `localStorage` (clau `receptari-cerques`).
+- Formulari «Nova recepta» a `src/app/app.component.html`: crea una recepta amb POST.
 
-EAC2 completat a la branca `ra2-components`: model i dades mock, components amb `@Input` i `@Output`, formulari de filtres amb `FormsModule`, control de flux amb `@if`, `@else` i `@for`, pipe de data, accessibilitat (enllaç de salt, focus visible, etiquetes i `aria-live`) i disseny responsive.
-
-## Enllaç del repositori
-
-https://github.com/ericexposito/ioc-angular-receptari-eric-exposito
+Més detall a `docs/formularis.md`.

@@ -50,6 +50,61 @@
   gap: 16px;
 }
 
+.nova {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.nova h2 {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.nova .camp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nova label {
+  font-weight: bold;
+}
+
+.nova input,
+.nova select {
+  padding: 6px 8px;
+  min-width: 180px;
+}
+
+.carregant {
+  margin: 0;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  background: #fdecea;
+  border-left: 4px solid #b00020;
+  border-radius: 4px;
+  color: #5f0a14;
+}
+
+.banner p {
+  margin: 0;
+  font-weight: bold;
+}
+
 .comptador {
   margin: 0;
   font-weight: bold;
@@ -130,7 +185,16 @@ dd {
   }
 
   .principal,
-  .lateral {
+  .lateral,
+  .nova,
+  .nova .camp {
     flex: 1 1 100%;
+  }
+
+  .nova input,
+  .nova select {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
   }
 }

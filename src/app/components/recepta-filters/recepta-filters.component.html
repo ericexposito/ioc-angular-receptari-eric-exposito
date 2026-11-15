@@ -1,25 +1,24 @@
-<form class="filtres" #filtresForm="ngForm" (ngSubmit)="aplicar(filtresForm)">
+<div class="bloc-filtres">
+<form class="filtres" [formGroup]="formulari" (ngSubmit)="cercar()">
   <div class="camp">
     <label for="filtre-text">Cerca per text</label>
     <input
       id="filtre-text"
-      name="text"
       type="text"
-      [(ngModel)]="text"
-      #textCtrl="ngModel"
-      required
-      minlength="3"
+      formControlName="text"
       autocomplete="off"
       placeholder="Ex.: crema"
-      [attr.aria-invalid]="textCtrl.invalid && (textCtrl.dirty || textCtrl.touched)"
-      [attr.aria-describedby]="textCtrl.invalid && (textCtrl.dirty || textCtrl.touched) ? 'error-text' : null">
+      [attr.aria-invalid]="formulari.controls.text.invalid && (formulari.controls.text.dirty || formulari.controls.text.touched)"
+      [attr.aria-describedby]="formulari.controls.text.invalid && (formulari.controls.text.dirty || formulari.controls.text.touched) ? 'error-text' : null">
 
-    @if (textCtrl.invalid && (textCtrl.dirty || textCtrl.touched)) {
+    @if (formulari.controls.text.pending) {
+      <p class="avis" role="status">Comprovant si hi ha resultats...</p>
+    } @else if (formulari.controls.text.invalid && (formulari.controls.text.dirty || formulari.controls.text.touched)) {
       <p id="error-text" class="error" role="alert">
-        @if (textCtrl.errors?.['required']) {
-          El text de cerca és obligatori.
-        } @else if (textCtrl.errors?.['minlength']) {
+        @if (formulari.controls.text.hasError('minlength')) {
           Cal escriure com a mínim 3 caràcters.
+        } @else if (formulari.controls.text.hasError('senseResultats')) {
+          No hi ha cap recepta amb aquest text.
         }
       </p>
     }
@@ -27,7 +26,7 @@
 
   <div class="camp">
     <label for="filtre-categoria">Categoria</label>
-    <select id="filtre-categoria" name="categoria" [(ngModel)]="categoria">
+    <select id="filtre-categoria" formControlName="categoria">
       <option value="">Totes</option>
       @for (cat of categories; track cat) {
         <option [value]="cat">{{ cat }}</option>
@@ -36,7 +35,21 @@
   </div>
 
   <div class="accions">
-    <button type="submit" [disabled]="filtresForm.invalid">Aplica filtres</button>
-    <button type="button" (click)="restablir(filtresForm)">Restableix</button>
+    <button type="submit" [disabled]="formulari.invalid || formulari.pending">Aplica filtres</button>
+    <button type="button" (click)="restablir()">Restableix</button>
   </div>
 </form>
+
+@if (historial.length > 0) {
+  <div class="historial" aria-label="Historial de cerques">
+    <p>Cerques recents</p>
+    <ul>
+      @for (terme of historial; track $index) {
+        <li>
+          <button type="button" (click)="recuperar(terme)">{{ terme }}</button>
+        </li>
+      }
+    </ul>
+  </div>
+}
+</div>

@@ -1,12 +1,15 @@
+.bloc-filtres {
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
 .filtres {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 16px;
   padding: 16px;
-  background: #ffffff;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
 }
 
 .camp {
@@ -30,11 +33,41 @@ input.ng-invalid.ng-dirty {
   border: 2px solid #b00020;
 }
 
-.error {
+.error,
+.avis {
   margin: 0;
-  color: #b00020;
   font-size: 0.9rem;
   font-weight: bold;
+}
+
+.error {
+  color: #b00020;
+}
+
+.avis {
+  color: #1a5fb4;
+}
+
+.historial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.historial p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.historial ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .accions {

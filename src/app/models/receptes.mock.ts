@@ -9,6 +9,7 @@ export const RECEPTES: Recepta[] = [
     dataCreacio: '2026-09-01',
     tempsPreparacio: 10,
     destacada: true,
+    estat: 'Publicada',
     ingredients: ['Pa de pagès', 'Tomàquet de penjar', 'Oli d\'oliva', 'Sal']
   },
   {
@@ -18,6 +19,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Entrants',
     dataCreacio: '2026-09-03',
     tempsPreparacio: 60,
+    estat: 'Publicada',
     ingredients: ['Albergínia', 'Pebrot vermell', 'Ceba', 'Oli d\'oliva', 'Sal']
   },
   {
@@ -27,6 +29,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Entrants',
     dataCreacio: '2026-09-07',
     tempsPreparacio: 15,
+    estat: 'Publicada',
     ingredients: ['Cigrons cuits', 'Tomàquet', 'Ceba tendra', 'Julivert', 'Vinagre', 'Oli d\'oliva']
   },
   {
@@ -37,6 +40,7 @@ export const RECEPTES: Recepta[] = [
     dataCreacio: '2026-09-10',
     tempsPreparacio: 150,
     destacada: true,
+    estat: 'Publicada',
     ingredients: ['Galets', 'Pastanaga', 'Api', 'Patata', 'Os de pernil', 'Botifarra']
   },
   {
@@ -47,6 +51,7 @@ export const RECEPTES: Recepta[] = [
     dataCreacio: '2026-09-12',
     tempsPreparacio: 120,
     destacada: true,
+    estat: 'Publicada',
     ingredients: ['Plaques de canelons', 'Carn picada', 'Beixamel', 'Formatge ratllat', 'Ceba']
   },
   {
@@ -56,6 +61,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Primers',
     dataCreacio: '2026-09-15',
     tempsPreparacio: 45,
+    estat: 'Publicada',
     ingredients: ['Fideus', 'Brou de peix', 'Gambes', 'Sípia', 'Allioli']
   },
   {
@@ -65,6 +71,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Segons',
     dataCreacio: '2026-09-18',
     tempsPreparacio: 30,
+    estat: 'Publicada',
     ingredients: ['Mongetes del ganxet', 'Botifarra', 'All', 'Oli d\'oliva']
   },
   {
@@ -75,6 +82,7 @@ export const RECEPTES: Recepta[] = [
     dataCreacio: '2026-09-20',
     tempsPreparacio: 50,
     destacada: true,
+    estat: 'Publicada',
     ingredients: ['Rap', 'Patates', 'Sofregit', 'Picada d\'ametlles', 'Safrà']
   },
   {
@@ -84,6 +92,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Segons',
     dataCreacio: '2026-09-22',
     tempsPreparacio: 75,
+    estat: 'Publicada',
     ingredients: ['Pollastre', 'Albergínia', 'Carbassó', 'Pebrot', 'Tomàquet']
   },
   {
@@ -94,6 +103,7 @@ export const RECEPTES: Recepta[] = [
     dataCreacio: '2026-09-25',
     tempsPreparacio: 40,
     destacada: true,
+    estat: 'Publicada',
     ingredients: ['Llet', 'Rovells d\'ou', 'Sucre', 'Maizena', 'Canyella', 'Pell de llimona']
   },
   {
@@ -103,6 +113,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Postres',
     dataCreacio: '2026-09-28',
     tempsPreparacio: 5,
+    estat: 'Publicada',
     ingredients: ['Mató', 'Mel', 'Nous']
   },
   {
@@ -112,6 +123,7 @@ export const RECEPTES: Recepta[] = [
     categoria: 'Postres',
     dataCreacio: '2026-10-01',
     tempsPreparacio: 90,
+    estat: 'Publicada',
     ingredients: ['Farina', 'Llet', 'Ous', 'Sucre', 'Fruita confitada', 'Pinyons']
   }
 ];
