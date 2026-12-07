@@ -39,6 +39,18 @@ export class ReceptesApiService {
     );
   }
 
+  obtenirReceptes(): Observable<Recepta[]> {
+    return this.http.get<ReceptaApi[]>(`${API_URL}/receptes`).pipe(
+      map((receptes) => adaptarReceptes(receptes))
+    );
+  }
+
+  obtenirRecepta(id: number): Observable<Recepta> {
+    return this.http.get<ReceptaApi>(`${API_URL}/receptes/${id}`).pipe(
+      map((recepta) => adaptarRecepta(recepta))
+    );
+  }
+
   crearRecepta(dades: Omit<ReceptaApi, 'id'>): Observable<Recepta> {
     return this.http.post<ReceptaApi>(`${API_URL}/receptes`, dades).pipe(
       map((recepta) => adaptarRecepta(recepta))

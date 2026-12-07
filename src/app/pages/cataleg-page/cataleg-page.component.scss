@@ -1,0 +1,58 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pagina > h2 {
+  margin: 0;
+}
+
+.principal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.carregant {
+  margin: 0;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  background: #fdecea;
+  border-left: 4px solid #b00020;
+  border-radius: 4px;
+  color: #5f0a14;
+}
+
+.banner p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.comptador {
+  margin: 0;
+  font-weight: bold;
+}
+
+.sense-resultats {
+  margin: 0;
+  padding: 16px;
+  background: #fdecea;
+  border-left: 4px solid #b00020;
+  border-radius: 4px;
+  color: #5f0a14;
+}
+
+@media (max-width: 700px) {
+  .pagina {
+    gap: 16px;
+  }
+}

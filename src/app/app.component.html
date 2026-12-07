@@ -2,100 +2,38 @@
 
 <div class="contenidor">
   <header class="capcalera">
-    <h1>{{ nomApp }}</h1>
-    <p>Eric Expósito Torres. Consulta i filtra les receptes de cuina del receptari.</p>
+    <div>
+      <h1>{{ nomApp }}</h1>
+      <p>Eric Expósito Torres. Consulta i filtra les receptes de cuina del receptari.</p>
+    </div>
+
+    <nav class="menu" aria-label="Navegació principal">
+      <a routerLink="/receptes" routerLinkActive="actiu" ariaCurrentWhenActive="page">Receptes</a>
+      <a routerLink="/estadistiques" routerLinkActive="actiu" ariaCurrentWhenActive="page">Estadístiques</a>
+      <a routerLink="/admin/nova" routerLinkActive="actiu" ariaCurrentWhenActive="page">Nova recepta</a>
+      @if (auth.usuari(); as usuari) {
+        <button type="button" class="sessio" (click)="tancarSessio()">Surt ({{ usuari.nom }})</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="actiu" ariaCurrentWhenActive="page">Inicia sessió</a>
+      }
+    </nav>
   </header>
 
-  <app-recepta-filters (filtresAplicats)="onFiltresAplicats($event)" />
-
-  <form class="nova" #novaForm="ngForm" (ngSubmit)="crearRecepta(novaForm)">
-    <h2>Nova recepta</h2>
-    <div class="camp">
-      <label for="titol-nou">Títol</label>
-      <input id="titol-nou" name="titol" type="text" [(ngModel)]="titolNou" (ngModelChange)="refrescar()" required>
-    </div>
-    <div class="camp">
-      <label for="descripcio-nova">Descripció</label>
-      <input id="descripcio-nova" name="descripcio" type="text" [(ngModel)]="descripcioNova" (ngModelChange)="refrescar()" required>
-    </div>
-    <div class="camp">
-      <label for="categoria-nova">Categoria</label>
-      <select id="categoria-nova" name="categoria" [(ngModel)]="categoriaNova">
-        @for (cat of categories; track cat) {
-          <option [value]="cat">{{ cat }}</option>
-        }
-      </select>
-    </div>
-    <div class="camp">
-      <label for="temps-nou">Temps (min)</label>
-      <input id="temps-nou" name="temps" type="number" min="1" [(ngModel)]="tempsNou" (ngModelChange)="refrescar()" required>
-    </div>
-    <button type="submit" [disabled]="novaForm.invalid">Afegir recepta</button>
-  </form>
-
-  <div class="cos">
-    <main id="contingut-principal" class="principal" tabindex="-1">
-      @if (carregant) {
-        <p class="carregant" role="status">Carregant receptes...</p>
-      } @else if (error) {
-        <div class="banner" role="alert">
-          <p>{{ error }}</p>
-          <button type="button" (click)="reintentar()">Reintentar</button>
-        </div>
-      } @else {
-      <p class="comptador" role="status">
-        @if (receptesFiltrades.length === 1) {
-          1 recepta trobada
-        } @else {
-          {{ receptesFiltrades.length }} receptes trobades
-        }
-      </p>
-
-      @if (receptesFiltrades.length > 0) {
-        <app-recepta-list
-          [receptes]="receptesFiltrades"
-          [idSeleccionada]="receptaActual?.id ?? null"
-          (receptaSeleccionada)="onReceptaSeleccionada($event)" />
-      } @else {
-        <p class="sense-resultats" role="status">
-          No s'ha trobat cap recepta amb aquests filtres. Prova de canviar la cerca o prem "Restableix".
-        </p>
-      }
-      }
-    </main>
-
-    <aside class="lateral" aria-labelledby="titol-detall" aria-live="polite">
-      <h2 id="titol-detall">Detall de la recepta</h2>
-
-      @if (receptaActual) {
-        <article class="detall">
-          <h3>{{ receptaActual.titol }}</h3>
-          <app-categoria-badge [categoria]="receptaActual.categoria" />
-          <p>{{ receptaActual.descripcio }}</p>
-
-          <dl>
-            <dt>Temps de preparació</dt>
-            <dd>{{ receptaActual.tempsPreparacio }} min</dd>
-            <dt>Data de creació</dt>
-            <dd>{{ receptaActual.dataCreacio | date: 'dd/MM/yyyy' }}</dd>
-          </dl>
-
-          <h4>Ingredients</h4>
-          <ul>
-            @for (ingredient of receptaActual.ingredients; track ingredient) {
-              <li>{{ ingredient }}</li>
-            }
-          </ul>
-
-          @if (receptaActual.destacada) {
-            <p class="destacada">★ Recepta destacada</p>
+  <nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+    <ol>
+      @for (molla of molles(); track molla.url; let ultima = $last) {
+        <li>
+          @if (ultima) {
+            <span aria-current="location">{{ molla.etiqueta }}</span>
+          } @else {
+            <a [routerLink]="molla.url">{{ molla.etiqueta }}</a>
           }
-        </article>
-      } @else {
-        <p>Selecciona una recepta per veure'n el detall.</p>
+        </li>
       }
-    </aside>
-  </div>
-</div>
+    </ol>
+  </nav>
 
-<router-outlet />
+  <main id="contingut-principal" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

@@ -1,8 +1,5 @@
-<section class="llista">
-    @for (recepta of receptes; track recepta.id) {
-      <app-recepta-card
-        [recepta]="recepta"
-        [seleccionada]="recepta.id === idSeleccionada"
-        (seleccionar)="onSeleccionar($event)" />
-    }
-</section>
+<cdk-virtual-scroll-viewport class="llista" itemSize="176" aria-label="Receptes">
+  <div class="fila" *cdkVirtualFor="let recepta of receptes; trackBy: perId">
+    <app-recepta-card [recepta]="recepta" (seleccionar)="onSeleccionar($event)" />
+  </div>
+</cdk-virtual-scroll-viewport>

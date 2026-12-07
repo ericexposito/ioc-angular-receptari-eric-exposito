@@ -4,7 +4,20 @@
 }
 
 .llista {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 16px;
+  height: 560px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.fila {
+  box-sizing: border-box;
+  height: 176px;
+  padding: 8px 12px;
+}
+
+@media (max-width: 700px) {
+  .llista {
+    height: 70vh;
+  }
 }

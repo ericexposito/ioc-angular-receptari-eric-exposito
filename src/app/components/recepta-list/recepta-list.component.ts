@@ -1,17 +1,22 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ScrollingModule } from '@angular/cdk/scrolling';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Recepta } from '../../models/recepta.model';
 import { ReceptaCardComponent } from '../recepta-card/recepta-card.component';
 
 @Component({
   selector: 'app-recepta-list',
-  imports: [ReceptaCardComponent],
+  imports: [ScrollingModule, ReceptaCardComponent],
   templateUrl: './recepta-list.component.html',
-  styleUrl: './recepta-list.component.scss'
+  styleUrl: './recepta-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ReceptaListComponent {
   @Input({ required: true }) receptes!: Recepta[];
-  @Input() idSeleccionada: number | null = null;
   @Output() receptaSeleccionada = new EventEmitter<Recepta>();
+
+  perId(_index: number, recepta: Recepta): number {
+    return recepta.id;
+  }
 
   onSeleccionar(recepta: Recepta): void {
     this.receptaSeleccionada.emit(recepta);

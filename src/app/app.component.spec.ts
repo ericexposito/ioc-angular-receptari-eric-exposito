@@ -1,49 +1,31 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app.component';
-import { API_URL } from './api-url';
-import { Recepta } from './models/recepta.model';
-import { RECEPTES } from './models/receptes.mock';
 
 describe('App', () => {
-  let http: HttpTestingController;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()]
+      providers: [provideRouter([])]
     }).compileComponents();
-
-    http = TestBed.inject(HttpTestingController);
   });
-
-  afterEach(() => {
-    http.verify();
-  });
-
-  function crear(receptes: Recepta[] = []): ComponentFixture<App> {
-    const fixture = TestBed.createComponent(App);
-    http.expectOne(`${API_URL}/receptes`).flush(receptes);
-    fixture.detectChanges();
-    return fixture;
-  }
 
   it('should create the app', () => {
-    const fixture = crear();
+    const fixture = TestBed.createComponent(App);
     expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('should render the app name in the h1', () => {
-    const fixture = crear();
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Receptari');
   });
 
-  it('should list all the recipes at start', () => {
-    const fixture = crear(RECEPTES);
-    const targetes = (fixture.nativeElement as HTMLElement).querySelectorAll('app-recepta-card');
-    expect(targetes.length).toBe(12);
+  it('should show the four main destinations', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const enllacos = (fixture.nativeElement as HTMLElement).querySelectorAll('.menu a');
+    expect(enllacos.length).toBe(4);
   });
 });

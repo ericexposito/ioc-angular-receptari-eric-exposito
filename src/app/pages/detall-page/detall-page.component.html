@@ -1,0 +1,71 @@
+<section class="pagina">
+  @if (estat().carregant) {
+    <p role="status">Carregant la recepta...</p>
+  } @else if (estat().error) {
+    <div class="banner" role="alert">
+      <p>{{ estat().error }}</p>
+      <button type="button" (click)="tornar()">Torna a les receptes</button>
+    </div>
+  } @else if (estat().recepta; as recepta) {
+    <header class="capcalera">
+      <h2>{{ recepta.titol }}</h2>
+      <app-categoria-badge [categoria]="recepta.categoria" />
+    </header>
+
+    <nav class="pestanyes" aria-label="Seccions de la recepta">
+      @for (p of pestanyes; track p.id) {
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ tab: p.id }"
+          [class.activa]="pestanya() === p.id"
+          [attr.aria-current]="pestanya() === p.id ? 'page' : null">
+          {{ p.text }}
+        </a>
+      }
+    </nav>
+
+    <div class="contingut">
+      @switch (pestanya()) {
+        @case ('ingredients') {
+          @if (recepta.ingredients.length > 0) {
+            <ul>
+              @for (ingredient of recepta.ingredients; track ingredient) {
+                <li>{{ ingredient }}</li>
+              }
+            </ul>
+          } @else {
+            <p>Aquesta recepta encara no té ingredients.</p>
+          }
+        }
+        @case ('dades') {
+          <dl>
+            <dt>Categoria</dt>
+            <dd>{{ recepta.categoria }}</dd>
+            <dt>Temps de preparació</dt>
+            <dd>{{ recepta.tempsPreparacio }} min</dd>
+            <dt>Data de creació</dt>
+            <dd>{{ recepta.dataCreacio | date: 'dd/MM/yyyy' }}</dd>
+            <dt>Destacada</dt>
+            <dd>{{ recepta.destacada ? 'Sí' : 'No' }}</dd>
+          </dl>
+        }
+        @default {
+          <p>{{ recepta.descripcio }}</p>
+          @if (recepta.destacada) {
+            <p class="destacada">★ Recepta destacada</p>
+          }
+        }
+      }
+    </div>
+
+    <button type="button" class="tornar" (click)="tornar()">Torna a les receptes</button>
+
+    @defer (on viewport) {
+      <app-receptes-relacionades [recepta]="recepta" />
+    } @placeholder {
+      <p class="placeholder">Receptes relacionades</p>
+    } @loading (minimum 300ms) {
+      <p role="status">Carregant receptes relacionades...</p>
+    }
+  }
+</section>

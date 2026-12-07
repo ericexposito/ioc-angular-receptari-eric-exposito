@@ -1,0 +1,54 @@
+<section class="pagina">
+  <h2>Nova recepta</h2>
+  <p>Zona d'administració del receptari. Has entrat com a <strong>{{ auth.usuari()?.nom }}</strong>.</p>
+
+  <form class="nova" [formGroup]="formulari" (ngSubmit)="crear()">
+    <div class="camp">
+      <label for="titol-nou">Títol</label>
+      <input id="titol-nou" type="text" formControlName="titol">
+      @if (formulari.controls.titol.invalid && formulari.controls.titol.touched) {
+        <p class="error-camp">El títol ha de tenir com a mínim 3 caràcters.</p>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="descripcio-nova">Descripció</label>
+      <textarea id="descripcio-nova" rows="3" formControlName="descripcio"></textarea>
+      @if (formulari.controls.descripcio.invalid && formulari.controls.descripcio.touched) {
+        <p class="error-camp">La descripció és obligatòria.</p>
+      }
+    </div>
+
+    <div class="fila">
+      <div class="camp">
+        <label for="categoria-nova">Categoria</label>
+        <select id="categoria-nova" formControlName="categoria">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="camp">
+        <label for="temps-nou">Temps (min)</label>
+        <input id="temps-nou" type="number" min="1" formControlName="temps">
+        @if (formulari.controls.temps.invalid && formulari.controls.temps.touched) {
+          <p class="error-camp">Ha de ser com a mínim 1 minut.</p>
+        }
+      </div>
+    </div>
+
+    <div class="camp">
+      <label for="ingredients-nous">Ingredients (separats per comes)</label>
+      <input id="ingredients-nous" type="text" formControlName="ingredients" placeholder="Ex.: ous, farina, sucre">
+    </div>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviant()">
+      {{ enviant() ? 'Desant...' : 'Afegir recepta' }}
+    </button>
+  </form>
+</section>

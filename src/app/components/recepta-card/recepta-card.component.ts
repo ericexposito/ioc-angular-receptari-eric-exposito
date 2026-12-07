@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Recepta } from '../../models/recepta.model';
 import { CategoriaBadgeComponent } from '../categoria-badge/categoria-badge.component';
 
@@ -6,11 +6,11 @@ import { CategoriaBadgeComponent } from '../categoria-badge/categoria-badge.comp
   selector: 'app-recepta-card',
   imports: [CategoriaBadgeComponent],
   templateUrl: './recepta-card.component.html',
-  styleUrl: './recepta-card.component.scss'
+  styleUrl: './recepta-card.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ReceptaCardComponent {
   @Input({ required: true }) recepta!: Recepta;
-  @Input() seleccionada = false;
   @Output() seleccionar = new EventEmitter<Recepta>();
 
   onSeleccionar(): void {

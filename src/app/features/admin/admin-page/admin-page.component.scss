@@ -1,0 +1,64 @@
+.pagina h2 {
+  margin-top: 0;
+}
+
+.nova {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fila .camp {
+  flex: 1 1 200px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+button {
+  align-self: flex-start;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.error-camp {
+  margin: 0;
+  color: #b00020;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  background: #fdecea;
+  border-left: 4px solid #b00020;
+  color: #5f0a14;
+  font-weight: bold;
+}

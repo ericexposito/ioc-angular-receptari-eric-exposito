@@ -1,0 +1,38 @@
+﻿<section class="pagina">
+  <h2>Inici de sessió</h2>
+
+  @if (auth.usuari(); as usuari) {
+    <p>Ja has iniciat sessió com a <strong>{{ usuari.nom }}</strong>.</p>
+    <button type="button" (click)="continuar()">Continua</button>
+  } @else {
+    <p>Inicia sessió per poder afegir receptes noves.</p>
+
+    @if (returnUrl() !== '/receptes') {
+      <p class="avis">Cal iniciar sessió per accedir a <code>{{ returnUrl() }}</code>.</p>
+    }
+
+    <form class="login" [formGroup]="formulari" (ngSubmit)="entrar()">
+      <div class="camp">
+        <label for="login-usuari">Usuari</label>
+        <input id="login-usuari" type="text" formControlName="usuari" autocomplete="username">
+        @if (formulari.controls.usuari.invalid && formulari.controls.usuari.touched) {
+          <p class="error-camp">Escriu el nom d'usuari.</p>
+        }
+      </div>
+
+      <div class="camp">
+        <label for="login-contrasenya">Contrasenya</label>
+        <input id="login-contrasenya" type="password" formControlName="contrasenya" autocomplete="current-password">
+        @if (formulari.controls.contrasenya.invalid && formulari.controls.contrasenya.touched) {
+          <p class="error-camp">Escriu la contrasenya.</p>
+        }
+      </div>
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit">Entra</button>
+    </form>
+  }
+</section>

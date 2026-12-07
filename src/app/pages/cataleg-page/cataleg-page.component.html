@@ -1,0 +1,34 @@
+<div class="pagina">
+  <h2>Receptes</h2>
+
+  <app-recepta-filters [filtres]="filtres()" (filtresAplicats)="onFiltresAplicats($event)" />
+
+  <section class="principal" aria-label="Llistat de receptes">
+    @if (estat().carregant) {
+      <p class="carregant" role="status">Carregant receptes...</p>
+    } @else if (estat().error) {
+      <div class="banner" role="alert">
+        <p>{{ estat().error }}</p>
+        <button type="button" (click)="reintentar()">Reintentar</button>
+      </div>
+    } @else {
+      <p class="comptador" role="status">
+        @if (receptesFiltrades().length === 1) {
+          1 recepta trobada
+        } @else {
+          {{ receptesFiltrades().length }} receptes trobades
+        }
+      </p>
+
+      @if (receptesFiltrades().length > 0) {
+        <app-recepta-list
+          [receptes]="receptesFiltrades()"
+          (receptaSeleccionada)="onReceptaSeleccionada($event)" />
+      } @else {
+        <p class="sense-resultats" role="status">
+          No s'ha trobat cap recepta amb aquests filtres. Prova de canviar la cerca o prem "Restableix".
+        </p>
+      }
+    }
+  </section>
+</div>

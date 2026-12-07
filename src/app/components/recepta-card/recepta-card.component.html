@@ -1,21 +1,21 @@
-<article class="targeta" [class.seleccionada]="seleccionada">
+<article class="targeta">
   <header class="capcalera">
     <h3>{{ recepta.titol }}</h3>
     <app-categoria-badge [categoria]="recepta.categoria" />
   </header>
 
-  <p>{{ recepta.descripcio }}</p>
-  <p class="temps">Temps de preparació: {{ recepta.tempsPreparacio }} min</p>
-
-  @if (recepta.destacada) {
-    <p class="destacada">★ Recepta destacada</p>
-  }
+  <p class="descripcio">{{ recepta.descripcio }}</p>
+  <p class="temps">
+    Temps de preparació: {{ recepta.tempsPreparacio }} min
+    @if (recepta.destacada) {
+      <span class="destacada">· ★ Destacada</span>
+    }
+  </p>
 
   <button
     type="button"
-    [attr.aria-pressed]="seleccionada"
-    [attr.aria-label]="(seleccionada ? 'Seleccionada: ' : 'Veure detall de ') + recepta.titol"
+    [attr.aria-label]="'Veure detall de ' + recepta.titol"
     (click)="onSeleccionar()">
-    {{ seleccionada ? 'Seleccionada' : 'Veure detall' }}
+    Veure detall
   </button>
 </article>

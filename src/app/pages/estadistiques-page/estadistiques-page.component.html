@@ -1,0 +1,23 @@
+<section class="pagina">
+  <h2>Estadístiques</h2>
+
+  @if (carregant) {
+    <p role="status">Carregant receptes...</p>
+  } @else if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  } @else {
+    <dl>
+      <dt>Total de receptes</dt>
+      <dd>{{ total }}</dd>
+      <dt>Receptes destacades</dt>
+      <dd>{{ destacades }}</dd>
+    </dl>
+
+    <h3>Per categoria</h3>
+    <ul>
+      @for (fila of perCategoria; track fila.categoria) {
+        <li>{{ fila.categoria }}: {{ fila.total }}</li>
+      }
+    </ul>
+  }
+</section>

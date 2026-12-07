@@ -1,0 +1,55 @@
+.pagina h2 {
+  margin-top: 0;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 360px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  padding: 6px 8px;
+}
+
+button {
+  align-self: flex-start;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.avis {
+  padding: 8px 12px;
+  background: #fff8e1;
+  border-left: 4px solid #f5b400;
+}
+
+.error-camp {
+  margin: 0;
+  color: #b00020;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 0;
+  padding: 8px 12px;
+  background: #fdecea;
+  border-left: 4px solid #b00020;
+  color: #5f0a14;
+  font-weight: bold;
+}

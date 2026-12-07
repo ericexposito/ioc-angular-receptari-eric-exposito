@@ -19,7 +19,7 @@ Els missatges només es veuen si el camp és `dirty` o `touched`:
 - Sense resultats a l'API: «No hi ha cap recepta amb aquest text.»
 - Mentre comprova: «Comprovant si hi ha resultats...»
 
-El botó **Aplica filtres** emet els criteris al component `App`. **Restableix** buida el formulari i torna a mostrar totes les receptes.
+El botó **Aplica filtres** emet els criteris a `CatalegPageComponent`, que els posa a la URL com a queryParams (`q` i `categoria`). **Restableix** buida el formulari i treu els queryParams. Quan la URL canvia (recarregar o anar enrere), la pàgina torna a passar els filtres al formulari amb l'input `filtres`.
 
 Cada `label` té un `for` que coincideix amb l'`id` del camp.
 
@@ -31,4 +31,8 @@ Es desen les últimes 5 cerques vàlides. Si el terme nou és igual que l'últim
 
 ## Nova recepta
 
-Formulari de plantilla a `src/app/app.component.html`. Camps: títol, descripció, categoria i temps. El botó **Afegir recepta** crida `crearRecepta()`, que fa el POST.
+Des de l'EAC4 és a la ruta protegida `/admin/nova` (`src/app/features/admin/admin-page`). És un formulari reactiu amb títol (mínim 3 caràcters), descripció, categoria, temps (mínim 1) i ingredients separats per comes. El botó **Afegir recepta** fa el POST i, si va bé, navega al detall de la recepta nova.
+
+## Login
+
+Fitxer: `src/app/pages/login-page/login-page.component.ts`. Formulari reactiu amb usuari i contrasenya obligatoris. Si les credencials no són correctes surt «Usuari o contrasenya incorrectes.» i es buida la contrasenya.

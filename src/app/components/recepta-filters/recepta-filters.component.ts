@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, EventEmitter, Output, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Observable, catchError, map, of, switchMap, timer } from 'rxjs';
@@ -28,6 +28,10 @@ export class ReceptaFiltersComponent {
     }],
     categoria: ['' as CategoriaRecepta | '']
   });
+
+  @Input() set filtres(valor: FiltresRecepta) {
+    this.formulari.patchValue(valor);
+  }
 
   @Output() filtresAplicats = new EventEmitter<FiltresRecepta>();
 

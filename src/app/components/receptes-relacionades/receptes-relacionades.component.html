@@ -1,0 +1,16 @@
+<section class="relacionades" aria-labelledby="titol-relacionades">
+  <h3 id="titol-relacionades">Altres {{ categoria().toLowerCase() }}</h3>
+
+  @if (relacionades().length > 0) {
+    <ul>
+      @for (r of relacionades(); track r.id) {
+        <li>
+          <a [routerLink]="['/receptes', r.id]" [queryParams]="{ tab: 'descripcio' }">{{ r.titol }}</a>
+          <span class="temps">({{ r.tempsPreparacio }} min)</span>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>No hi ha altres receptes d'aquesta categoria.</p>
+  }
+</section>
